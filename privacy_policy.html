@@ -181,9 +181,17 @@
 				<div class="navbar-content">
 					<a href="index.html" class="navbar-brand">BasaGo</a>
 					<div class="navbar-menu">
-						<a href="index.html">Privacy Policy</a>
-						<a href="delete.html">Delete Account</a>
-						<a href="child-safety.html">Child Safety Policy</a>
+						<div class="nav-group">
+							<span class="nav-app">Cupidxxx</span>
+							<a href="index.html">Privacy</a>
+							<a href="delete.html">Delete</a>
+							<a href="child-safety.html">Child Safety</a>
+						</div>
+						<div class="nav-group">
+							<span class="nav-app">BasaGo</span>
+							<a href="privacy_policy.html">Privacy</a>
+							<a href="delete_acc.html">Delete</a>
+						</div>
 					</div>
 					<div class="navbar-toggle" id="navbar-toggle">
 						<svg
@@ -205,9 +213,17 @@
 				</div>
 			</div>
 			<div class="mobile-menu" id="mobile-menu">
-				<a href="index.html">Privacy Policy</a>
-				<a href="delete.html">Delete Account</a>
-				<a href="child-safety.html">Child Safety Policy</a>
+				<div class="nav-group-mobile">
+					<div class="nav-app">Cupidxxx</div>
+					<a href="index.html">Privacy Policy</a>
+					<a href="delete.html">Delete Account</a>
+					<a href="child-safety.html">Child Safety Policy</a>
+				</div>
+				<div class="nav-group-mobile" style="margin-top:0.5rem">
+					<div class="nav-app">BasaGo</div>
+					<a href="privacy_policy.html">Privacy Policy</a>
+					<a href="delete_acc.html">Delete Account</a>
+				</div>
 			</div>
 		</nav>
 
@@ -548,13 +564,14 @@
 			</footer>
 		</div>
 		<script>
-			// Simple script for mobile menu toggle
-			document.getElementById('navbar-toggle').addEventListener('click', function() {
+			// Mobile menu toggle (uses 'active' class)
+			document.addEventListener('DOMContentLoaded', function() {
+				var toggle = document.getElementById('navbar-toggle');
 				var menu = document.getElementById('mobile-menu');
-				if (menu.style.display === 'block') {
-					menu.style.display = 'none';
-				} else {
-					menu.style.display = 'block';
+				if (toggle && menu) {
+					toggle.addEventListener('click', function() {
+						menu.classList.toggle('active');
+					});
 				}
 			});
 		</script>
